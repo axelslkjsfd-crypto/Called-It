@@ -1,0 +1,47 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+// More tabs (Group, New bet, Balances) get added as those steps are built.
+const TABS = [
+  {
+    href: "/",
+    label: "Home",
+    icon: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
+  },
+  {
+    href: "/profile",
+    label: "Profile",
+    icon: (
+      <>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" />
+      </>
+    ),
+  },
+];
+
+export function BottomNav() {
+  const pathname = usePathname();
+  return (
+    <nav className="sticky bottom-0 grid grid-cols-2 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
+      {TABS.map((tab) => {
+        const current = tab.href === "/" ? pathname === "/" : pathname.startsWith(tab.href);
+        return (
+          <Link
+            key={tab.href}
+            href={tab.href}
+            aria-current={current ? "page" : undefined}
+            className={`flex flex-col items-center gap-0.5 py-2 text-xs ${current ? "font-bold text-accent" : "text-muted"}`}
+          >
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              {tab.icon}
+            </svg>
+            {tab.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

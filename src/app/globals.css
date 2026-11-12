@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Colors match the prototype: WSU crimson accent on cool neutrals. */
+:root {
+  --background: #ecedf1;
+  --surface: #ffffff;
+  --sunk: #f5f5f8;
+  --foreground: #17171e;
+  --muted: #686875;
+  --line: #e2e2e8;
+  --accent: #a6192e;
+  --accent-ink: #ffffff;
+  --good: #11734a;
+  --good-soft: #e2f3ea;
+  --warn: #9a5800;
+  --warn-soft: #fbefd9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090c;
+    --surface: #17171d;
+    --sunk: #202028;
+    --foreground: #f1f1f5;
+    --muted: #a0a0ae;
+    --line: #2c2c35;
+    --accent: #ee5f75;
+    --accent-ink: #1a070b;
+    --good: #45c88a;
+    --good-soft: #13301f;
+    --warn: #e8a848;
+    --warn-soft: #352612;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-bricolage);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
