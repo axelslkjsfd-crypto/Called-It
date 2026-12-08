@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { BetCard } from "@/components/bet-card";
 import { CopyCode } from "@/components/copy-code";
+import { getGroupBets, isOpen } from "@/lib/bets";
 import { getGroup } from "@/lib/groups";
 import { getMe } from "@/lib/profile";
 
@@ -11,6 +13,10 @@ async function GroupContent({ params }: { params: Promise<{ id: string }> }) {
   const group = await getGroup(id);
   // Also covers groups you aren't in: the database won't return them.
   if (!group) notFound();
+
+  const bets = await getGroupBets(group.id);
+  const open = bets?.filter(isOpen) ?? [];
+  const past = bets?.filter((bet) => !isOpen(bet)) ?? [];
 
   return (
     <>
@@ -28,10 +34,34 @@ async function GroupContent({ params }: { params: Promise<{ id: string }> }) {
         <CopyCode code={group.invite_code} />
       </div>
 
+      <Link
+        href={`/groups/${group.id}/new-bet`}
+        className="rounded-xl bg-accent px-4 py-3 text-center font-bold text-accent-ink outline-accent"
+      >
+        New bet
+      </Link>
+
       <h2 className="mt-2 text-xs font-bold uppercase tracking-widest text-muted">Open bets</h2>
-      <p className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-muted">
-        No bets yet.
-      </p>
+      {!bets ? (
+        <p className="rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn" role="alert">
+          Couldn&apos;t load the bets. Try again in a minute.
+        </p>
+      ) : open.length ? (
+        open.map((bet) => <BetCard key={bet.id} bet={bet} me={user.id} />)
+      ) : (
+        <p className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-muted">
+          No open bets.
+        </p>
+      )}
+
+      {past.length > 0 && (
+        <>
+          <h2 className="mt-2 text-xs font-bold uppercase tracking-widest text-muted">Past bets</h2>
+          {past.map((bet) => (
+            <BetCard key={bet.id} bet={bet} me={user.id} />
+          ))}
+        </>
+      )}
 
       <h2 className="mt-2 text-xs font-bold uppercase tracking-widest text-muted">
         Members ({group.members.length})

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { BetCard } from "@/components/bet-card";
 import { GroupForms } from "@/components/group-forms";
+import { getBetsToAccept } from "@/lib/bets";
 import { getMyGroups } from "@/lib/groups";
 import { getMe } from "@/lib/profile";
 import { supabaseConfigured } from "@/lib/supabase/server";
@@ -33,6 +35,25 @@ async function Greeting() {
           Supabase SQL Editor, then sign up again with a new email.
         </div>
       )}
+    </>
+  );
+}
+
+async function NeedsAction() {
+  const { user } = await getMe();
+  const bets = await getBetsToAccept(user.id);
+
+  if (!bets?.length)
+    return (
+      <p className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-muted">
+        {bets ? "You're all caught up." : "Couldn't check your bets. Try again in a minute."}
+      </p>
+    );
+  return (
+    <>
+      {bets.map((bet) => (
+        <BetCard key={bet.id} bet={bet} me={user.id} />
+      ))}
     </>
   );
 }
@@ -86,9 +107,9 @@ export default function Home() {
       <h2 className="mt-2 text-xs font-bold uppercase tracking-widest text-muted">
         Needs your action
       </h2>
-      <p className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-muted">
-        You&apos;re all caught up.
-      </p>
+      <Suspense fallback={<div className="h-20 animate-pulse rounded-2xl bg-surface" />}>
+        <NeedsAction />
+      </Suspense>
 
       <h2 className="mt-2 text-xs font-bold uppercase tracking-widest text-muted">Your groups</h2>
       <Suspense fallback={<div className="h-20 animate-pulse rounded-2xl bg-surface" />}>
