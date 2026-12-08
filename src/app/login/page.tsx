@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LogInForm } from "@/components/auth-forms";
+import { Footer } from "@/components/kit";
 import { Logo } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Log in · Called It" };
@@ -12,6 +13,7 @@ export default function LoginPage() {
         Make friend bets official. Lock the terms, settle the result, and actually get paid.
       </p>
       <LogInForm />
+      <Footer />
     </main>
   );
 }

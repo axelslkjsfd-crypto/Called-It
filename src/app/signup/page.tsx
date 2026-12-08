@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SignUpForm } from "@/components/auth-forms";
+import { Footer } from "@/components/kit";
 import { Logo } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Sign up · Called It" };
@@ -10,6 +11,7 @@ export default function SignUpPage() {
       <Logo className="text-5xl" />
       <h1 className="font-display text-2xl font-bold">Create your account</h1>
       <SignUpForm />
+      <Footer />
     </main>
   );
 }

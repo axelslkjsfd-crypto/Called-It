@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// More tabs (Group, New bet, Balances) get added as those steps are built.
 const TABS = [
   {
     href: "/",
     label: "Home",
     icon: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
+  },
+  {
+    href: "/balances",
+    label: "Balances",
+    icon: <path d="M12 3v18M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H6" />,
   },
   {
     href: "/profile",
@@ -25,7 +29,7 @@ const TABS = [
 export function BottomNav() {
   const pathname = usePathname();
   return (
-    <nav className="sticky bottom-0 grid grid-cols-2 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
+    <nav className="sticky bottom-0 grid grid-cols-3 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
       {TABS.map((tab) => {
         // Group and bet pages are reached from Home, so they keep Home highlighted.
         const current =

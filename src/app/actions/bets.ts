@@ -2,24 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { explain } from "@/lib/errors";
 import { createClient } from "@/lib/supabase/server";
 import type { FormState } from "@/app/actions/auth";
-
-// Messages raised by the database functions, in plain English.
-const MESSAGES: Record<string, string> = {
-  not_a_member: "You're not in this group.",
-  bad_opponents: "Pick at least one person from this group.",
-  deadline_passed: "That deadline has already passed.",
-  not_your_bet: "There's nothing for you to answer on this bet.",
-  not_pending: "This bet is no longer waiting for an answer.",
-};
-
-function explain(error: { code?: string; message: string }, what: string) {
-  const known = Object.keys(MESSAGES).find((key) => error.message.includes(key));
-  if (known) return MESSAGES[known];
-  console.error(what, error);
-  return `${what} (${error.code}: ${error.message})`;
-}
 
 export async function createBet(
   groupId: string,

@@ -4,11 +4,11 @@ import { type Bet, isExpired, sideNames, stakeText } from "@/lib/bets";
 const STATUS = {
   pending: ["Waiting to be accepted", "bg-warn-soft text-warn"],
   locked: ["Locked", "bg-good-soft text-good"],
-  awaiting_result: ["Awaiting result", "bg-warn-soft text-warn"],
-  disputed: ["Disputed", "bg-warn-soft text-warn"],
+  awaiting_result: ["Result proposed", "bg-warn-soft text-warn"],
+  disputed: ["Disputed: group vote", "bg-warn-soft text-warn"],
   settled: ["Settled", "bg-sunk text-muted"],
   declined: ["Declined", "bg-sunk text-muted"],
-  cancelled: ["Cancelled", "bg-sunk text-muted"],
+  cancelled: ["Cancelled, no debt", "bg-sunk text-muted"],
   expired: ["Expired", "bg-sunk text-muted"],
 } as const;
 
@@ -21,7 +21,7 @@ export function StatusPill({ bet }: { bet: Bet }) {
   );
 }
 
-export function BetCard({ bet, me }: { bet: Bet; me: string }) {
+export function BetCard({ bet, me, todo }: { bet: Bet; me: string; todo?: string }) {
   return (
     <Link
       href={`/bets/${bet.id}`}
@@ -33,6 +33,7 @@ export function BetCard({ bet, me }: { bet: Bet; me: string }) {
         {sideNames(bet, "A", me)} vs {sideNames(bet, "B", me)}
       </p>
       <p className="font-bold text-accent break-words">{stakeText(bet)}</p>
+      {todo && <p className="border-t border-line pt-2 text-sm font-bold">{todo} ›</p>}
     </Link>
   );
 }
