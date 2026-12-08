@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { BottomNav } from "@/components/bottom-nav";
 import { Logo } from "@/components/ui";
 
@@ -10,7 +11,10 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <Logo className="text-xl" />
       </header>
       <main className="flex flex-1 flex-col gap-4 px-4 py-4">{children}</main>
-      <BottomNav />
+      {/* The nav reads the address, which isn't known ahead of time on group pages. */}
+      <Suspense fallback={<div className="h-14 border-t border-line bg-surface" />}>
+        <BottomNav />
+      </Suspense>
     </div>
   );
 }

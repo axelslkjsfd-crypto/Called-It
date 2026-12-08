@@ -27,7 +27,11 @@ export function BottomNav() {
   return (
     <nav className="sticky bottom-0 grid grid-cols-2 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
       {TABS.map((tab) => {
-        const current = tab.href === "/" ? pathname === "/" : pathname.startsWith(tab.href);
+        // Group pages are reached from Home, so they keep Home highlighted.
+        const current =
+          tab.href === "/"
+            ? pathname === "/" || pathname.startsWith("/groups")
+            : pathname.startsWith(tab.href);
         return (
           <Link
             key={tab.href}
