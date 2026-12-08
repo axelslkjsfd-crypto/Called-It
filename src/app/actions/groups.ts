@@ -12,7 +12,10 @@ export async function createGroup(_: FormState, formData: FormData): Promise<For
 
   const supabase = await createClient();
   const { data: id, error } = await supabase.rpc("create_group", { group_name: name });
-  if (error) return { error: "Couldn't create the group. Try again." };
+  if (error) {
+    console.error("create_group failed", error);
+    return { error: `Couldn't create the group. (${error.code}: ${error.message})` };
+  }
 
   revalidatePath("/");
   redirect(`/groups/${id}`);
@@ -24,12 +27,12 @@ export async function joinGroup(_: FormState, formData: FormData): Promise<FormS
 
   const supabase = await createClient();
   const { data: id, error } = await supabase.rpc("join_group", { code });
-  if (error)
-    return {
-      error: error.message.includes("invalid_code")
-        ? "No group has that code. Check it and try again."
-        : "Couldn't join the group. Try again.",
-    };
+  if (error) {
+    if (error.message.includes("invalid_code"))
+      return { error: "No group has that code. Check it and try again." };
+    console.error("join_group failed", error);
+    return { error: `Couldn't join the group. (${error.code}: ${error.message})` };
+  }
 
   revalidatePath("/");
   redirect(`/groups/${id}`);
