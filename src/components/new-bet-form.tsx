@@ -81,6 +81,7 @@ export function NewBetForm({
       </fieldset>
       {stakeType === "money" ? (
         <Field
+          key="amount"
           label="Amount ($)"
           name="amount"
           type="number"
@@ -93,6 +94,7 @@ export function NewBetForm({
         />
       ) : (
         <Field
+          key="favor"
           label="What does the loser owe?"
           name="favor"
           maxLength={120}

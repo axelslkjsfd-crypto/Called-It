@@ -61,7 +61,7 @@ function ResultSection({ bet, me }: { bet: Bet; me: string }) {
   const claim = (
     <p className="text-sm">
       <strong>{proposer?.user_id === me ? "You" : proposer?.display_name}</strong> said the winner
-      is <strong>{sideNames(bet, result.proposed_winner_side, me)}</strong>.
+      is <strong>{sideNames(bet, result.proposed_winner_side, me).replace(/^You\b/, "you")}</strong>.
     </p>
   );
   const votes = (side: "A" | "B") => result.dispute_votes.filter((v) => v.vote_side === side).length;
