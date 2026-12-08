@@ -60,12 +60,12 @@ begin
   -- Waiting for the demo user to accept or decline.
   perform pg_temp.add_bet(g, f1, demo, 'Gym five days straight',
     'I say I will make it to the rec center five days in a row. You say I will not.',
-    null, 'Loser buys Cougar Country shakes', interval '2 hours', interval '12 days', false);
+    null, 'Loser buys Cougar Country shakes', interval '2 hours', interval '45 days', false);
 
   -- Locked and still running.
   b := pg_temp.add_bet(g, demo, f2, 'Cougs win the next game',
     'I say the Cougs win their next football game. You say they lose.',
-    10, null, interval '1 day', interval '20 days');
+    10, null, interval '1 day', interval '60 days');
   insert into public.comments (bet_id, user_id, body, created_at) values
     (b, f2, 'Easiest ten dollars of my life.', now() - interval '20 hours'),
     (b, demo, 'Screenshotting this.', now() - interval '19 hours');
